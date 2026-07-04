@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup Generator</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.40.0/tabler-icons.min.css"
+  />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ─────────────────────────────────── -->
+    <header id="hdr">
+      <div class="hdr-l">
+        <i class="ti ti-device-mobile" aria-hidden="true"></i>
+        <span>Mockup generator</span>
+        <span class="badge hidden" id="ct"></span>
+      </div>
+      <div class="hdr-r">
+        <input type="file" id="fi" multiple accept="image/*" hidden />
+        <button class="btn" id="btn-add">
+          <i class="ti ti-plus" aria-hidden="true"></i> Add images
+        </button>
+        <button class="btn hidden" id="btn-one">
+          <i class="ti ti-download" aria-hidden="true"></i> Export this
+        </button>
+        <button class="btn btn-accent hidden" id="btn-all">
+          <i class="ti ti-archive" aria-hidden="true"></i>
+          <span id="btn-all-txt">Export all</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Controls bar ───────────────────────────── -->
+    <div id="ctrl">
+      <span class="ctrl-label">Background</span>
+      <div class="swatch-row" id="bgsws"></div>
+      <div class="ctrl-sep"></div>
+      <span class="ctrl-label">Phone</span>
+      <div class="swatch-row" id="phsws"></div>
+    </div>
+
+    <!-- ── Main ──────────────────────────────────── -->
+    <div id="main">
+
+      <!-- Left gallery -->
+      <div id="gallery" class="hidden"></div>
+
+      <!-- Preview area -->
+      <div id="preview">
+
+        <div id="dropzone">
+          <i class="ti ti-upload" aria-hidden="true"></i>
+          <h3>Drop screenshots here</h3>
+          <p>or click to browse — multiple files</p>
+          <div class="tags">
+            <span class="tag">PNG</span>
+            <span class="tag">JPG</span>
+            <span class="tag">WebP</span>
+          </div>
+        </div>
+
+        <div id="canvas-wrap" class="hidden">
+          <canvas id="prev-canvas" width="1920" height="1080"></canvas>
+          <button class="nav-btn hidden" id="btn-prev" aria-label="Previous image">
+            <i class="ti ti-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="nav-btn hidden" id="btn-next" aria-label="Next image">
+            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div id="counter" class="hidden"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hidden full-res canvas used only for export -->
+  <canvas id="export-canvas" hidden></canvas>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
